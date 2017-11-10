@@ -1,0 +1,80 @@
+Tạo login
+
+----
+CREATE PROC [dbo].[sp_TaoLogin]
+  @LGNAME VARCHAR(50),
+  @PASS VARCHAR(50),
+  @USERNAME VARCHAR(50),
+  @ROLE VARCHAR(50)
+AS
+  DECLARE @RET INT
+  EXEC @RET= SP_ADDLOGIN @LGNAME, @PASS,'TRACNGHIEM'
+  IF (@RET = 1)  -- LOGIN NAME BI TRUNG
+     RETURN 1
+ 
+  EXEC @RET= SP_GRANTDBACCESS @LGNAME, @USERNAME
+  IF (@RET =1)  -- USER  NAME BI TRUNG
+  BEGIN
+       EXEC SP_DROPLOGIN @LGNAME
+       RETURN 2
+  END
+  IF(@ROLE ='COSO')
+  BEGIN
+  EXEC sp_addsrvrolemember @LGNAME ,'sysadmin'
+  EXEC sp_addsrvrolemember @LGNAME ,'SecurityAdmin'
+  EXEC sp_addsrvrolemember @LGNAME ,'DBCreator'
+  EXEC sp_addsrvrolemember @LGNAME ,'ProcessAdmin'
+  EXEC sp_addrolemember 'COSO', @USERNAME
+  END
+  ELSE IF(@ROLE='TRUONG')
+  BEGIN
+	EXEC sp_addrolemember 'TRUONG', @USERNAME
+	EXEC sp_addsrvrolemember @LGNAME ,'sysadmin'
+	EXEC sp_addsrvrolemember @LGNAME ,'SecurityAdmin'
+	EXEC sp_addsrvrolemember @LGNAME ,'ProcessAdmin'
+  END
+  ELSE IF(@ROLE='GIANGVIEN')
+  BEGIN
+	EXEC sp_addrolemember 'GIANGVIEN', @USERNAME
+	EXEC sp_addsrvrolemember @LGNAME ,'ProcessAdmin'
+  END
+  ELSE IF(@ROLE='SINHVIEN')
+  BEGIN
+	EXEC sp_addrolemember'SINHVIEN',@USERNAME
+	EXEC sp_addsrvrolemember @LGNAME ,'ProcessAdmin'
+  END
+  RETURN 0
+----
+
+Đăng nhập Giáo viên
+
+----
+CREATE PROC [dbo].[sp_DangNhapGiaoVien]
+@TENLOGIN NVARCHAR (50)
+AS
+DECLARE @TENUSER NVARCHAR(50)
+SELECT @TENUSER=NAME FROM sys.sysusers WHERE sid = SUSER_SID(@TENLOGIN)
+ SELECT USERNAME = @TENUSER, 
+  HOTEN = (SELECT HO+ ' '+ TEN FROM GIAOVIEN WHERE MAGV = @TENUSER ),NAME
+   FROM sys.sysusers 
+   WHERE UID = (SELECT GROUPUID 
+                 FROM SYS.SYSMEMBERS 
+               WHERE MEMBERUID= (SELECT UID FROM sys.sysusers  WHERE NAME=@TENUSER))
+----
+
+Đăng nhập sinh viên
+----
+CREATE PROC [dbo].[sp_DangNhapSinhVien]
+@TENLOGIN NVARCHAR (50)
+AS
+DECLARE @TENUSER NVARCHAR(50)
+SELECT @TENUSER=NAME FROM sys.sysusers WHERE sid = SUSER_SID(@TENLOGIN)
+ SELECT USERNAME = @TENUSER, 
+  HOTEN = (SELECT HO+ ' '+ TEN FROM SINHVIEN  WHERE MASV = @TENUSER ),
+   NAME
+   FROM sys.sysusers 
+   WHERE UID = (SELECT GROUPUID 
+                 FROM SYS.SYSMEMBERS 
+                   WHERE MEMBERUID= (SELECT UID FROM sys.sysusers 
+                                      WHERE NAME=@TENUSER))
+----
