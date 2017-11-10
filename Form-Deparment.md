@@ -1,6 +1,6 @@
 Stored Procedures của Form Department. 
 Kiểm tra tồn tại của Khoa khi thêm, xóa, sửa
-CREATE PROC [dbo].[sp_KiemTraKhoa]
+``CREATE PROC [dbo].[sp_KiemTraKhoa]
 @MAKH nchar(8), @METHOD nchar(20)
 AS
 BEGIN
@@ -47,3 +47,4 @@ BEGIN
 			ELSE RETURN -1
 		END
 END
+``
