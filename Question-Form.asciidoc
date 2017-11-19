@@ -35,3 +35,20 @@ BEGIN
 		END
 END
 ----
+
+Danh sách giáo viên theo cơ sở
+----
+CREATE PROC [dbo].[sp_DanhSachGiaoVienTheoCoSo]
+	@TENSERVER NCHAR(50)
+AS
+BEGIN
+IF (@@SERVICENAME = @TENSERVER)
+	BEGIN
+		SELECT * FROM GIAOVIEN
+	END
+ELSE
+	BEGIN
+		SELECT * FROM LINK.TRACNGHIEM.DBO.GIAOVIEN
+	END
+END
+----
