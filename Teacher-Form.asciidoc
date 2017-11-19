@@ -75,7 +75,7 @@ END
 ----
 Update Method
 ----
-PROC [dbo].[sp_DanhSachGiaoVienTheoKhoa_Update]
+CREATE PROC [dbo].[sp_DanhSachGiaoVienTheoKhoa_Update]
 @MAGV nchar(8), @HO nvarchar(40), @TEN nvarchar(10),
 @HOCVI nvarchar(40)
 AS
