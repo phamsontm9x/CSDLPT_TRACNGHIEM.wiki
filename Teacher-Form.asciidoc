@@ -16,7 +16,7 @@ AS
 ----
 Kiểm tra Giáo viên 
 ----
-PROC [dbo].[sp_KiemTraGiaoVienTheoKhoa]
+CREATE PROC [dbo].[sp_KiemTraGiaoVienTheoKhoa]
 @MAGV nchar(8), @METHOD nchar(20)
 AS
 BEGIN
