@@ -1,3 +1,6 @@
+Đối với USER là GIAOVIEN thì phải cấp permission cho các sp bằng cách chọn vào sp>Properties>Permission>Search>Brower> tích vào GIANGVIEN>Ok 
+Ở ngay dưới tích vào ô Execute > Grant
+
 Lọc bộ đề 
 ----
 CREATE PROC sp_DanhSachBoDe
