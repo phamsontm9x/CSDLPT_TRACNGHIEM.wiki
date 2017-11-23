@@ -1,4 +1,5 @@
 Ramdom Question
+
 ----
 CREATE PROC sp_RandomQuestion
 @MAMH nchar(5), @TRINHDO nchar(1), @MAGV nchar(8), @SOCAUTHI int
