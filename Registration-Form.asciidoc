@@ -49,7 +49,7 @@ END
 
 Method Update 
 ----
-CREATE PROC sp_DanhSachGVDK_Update
+CREATE PROC sp_DanhSachGVDKTheoCoso_Update
 @MAMH NCHAR(5), @MALOP NCHAR(8), @LAN INT,
 @TRINHDO NCHAR(1), @NGAYTHI DATETIME, @SOCAUTHI INT, @THOIGIAN INT
 AS
@@ -62,7 +62,7 @@ END
 
 Insert Method 
 ----
-CREATE PROC [dbo].[sp_DanhSachGVDK_Insert]
+CREATE PROC [dbo].[sp_DanhSachGVDKTheoCoso_Insert]
 @MAGV NCHAR(8), @MALOP NCHAR(8), @MAMH NCHAR(5), @TRINHDO NCHAR(1), @NGAYTHI DATETIME,
 @LAN INT, @SOCAUTHI INT, @THOIGIAN INT
 AS
@@ -74,7 +74,7 @@ END
 
 Delete Method
 ----
-CREATE PROC [dbo].[sp_DanhSachGVDK_Delete]
+CREATE PROC [dbo].[sp_DanhSachGVDKTheoCoso_Delete]
 @MAMH NCHAR(5), @MALOP NCHAR(8), @LAN INT
 AS
 BEGIN
