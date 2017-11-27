@@ -1,10 +1,23 @@
 Ramdom Question
 ----
-CREATE PROC sp_RandomQuestion
-@MAMH nchar(5), @TRINHDO nchar(1), @MAGV nchar(8), @SOCAUTHI int
+CREATE PROC sp_RandomQuestionTest
+@MAMH nchar(5), @TRINHDO nchar(1), @MACS nchar(8), @SOCAUTHI int
 AS
 BEGIN
-	set rowcount @SOCAUTHI
-	SELECT * FROM DBO.BODE WHERE MAMH = @MAMH and TRINHDO >= @TRINHDO and MAGV = @MAGV ORDER BY NEWID()
+	declare @n int
+	set @n = (select count(*) from DBO.BODE WHERE MAMH = @MAMH and TRINHDO >= @TRINHDO and MACS = @MACS)
+	if (@n >= @SOCAUTHI ) 
+	begin
+		set rowcount @SOCAUTHI
+		SELECT * FROM DBO.BODE WHERE MAMH = @MAMH and TRINHDO >= @TRINHDO and MACS = @MACS ORDER BY NEWID()
+	end else 
+	begin
+		set rowcount @SOCAUTHI
+		SELECT * FROM
+		( SELECT TOP 2 * FROM DBO.BODE WHERE MAMH = @MAMH and TRINHDO >= @TRINHDO and MACS = @MACS ORDER BY NEWID() ) A
+		UNION all
+		SELECT * FROM 
+		( SELECT TOP 3 * FROM LINK.TRACNGHIEM.DBO.BODE WHERE MAMH = @MAMH and TRINHDO >= @TRINHDO ORDER BY NEWID()) B
+	end
 END
 ----
