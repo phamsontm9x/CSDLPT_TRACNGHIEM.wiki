@@ -67,3 +67,13 @@ BEGIN
 	VALUES (@MASV, @MAMH, @LAN, @NGAYTHI, @DIEM)
 END
 ----
+
+Xem Bai Thi
+----
+CREATE PROC sp_BaiThi_View
+@MASV NCHAR(8), @MAMH NCHAR(5), @LAN smallint
+AS
+BEGIN
+	SELECT * from dbo.BAITHI WHERE  @MASV = MASV and @MAMH = MAMH and @LAN = LAN
+END
+----
