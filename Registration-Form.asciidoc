@@ -10,7 +10,7 @@ BEGIN
 				END
 			ELSE
 				BEGIN
-					DECLARE @N INT, @M INT, @X INT
+					DECLARE @N INT, @M INT, @X INT, @TEMP_LAN INT
 					SET @N = (SELECT COUNT(CAUHOI)
 					FROM BODE
 					WHERE TRINHDO >= @TRINHDO AND MAMH = @MAMH)
@@ -22,14 +22,26 @@ BEGIN
 					SET @X = @M + @N
 
 					IF @N < @SOCAUTHI
-						BEGIN 
-							IF @X < @SOCAUTHI 
+						BEGIN
+							IF @X < @SOCAUTHI
 								RETURN 2 --2 COSO K DU BODE
-							ELSE 
-								RETURN 0 -- 2 CO SO DU BO DE
+							ELSE
+								BEGIN
+									IF (NOT EXISTS (SELECT LAN FROM GIAOVIEN_DANGKY WHERE MALOP = @MALOP AND MAMH = @MAMH AND LAN = '1') 
+									AND @LAN = '2')
+										RETURN 3 --CHUA THI LAN 1
+									ELSE
+										RETURN 0 -- 2 CO SO DU BO DE
+								END
 						END
-					ELSE 
-						RETURN 1 -- COSO DANG XET DA DU BO DE
+					ELSE
+						BEGIN
+							IF (NOT EXISTS (SELECT LAN FROM GIAOVIEN_DANGKY WHERE MALOP = @MALOP AND MAMH = @MAMH AND LAN = '1') 
+							AND @LAN = '2')
+								RETURN 3 --CHUA THI LAN 1
+							ELSE
+								RETURN 1 -- COSO DANG XET DA DU BO DE
+						END
 				END
 END
 ----
